@@ -23,10 +23,25 @@ override def handleMessage(message: Message) = message.text match {
 ```
 
 # Handling inline queries
-Override handleInlineQuery from TelegramBot.
+Just override handleInlineQuery from TelegramBot.
 
 ```scala
 override def handleInlineQuery(inlineQuery: InlineQuery) = {
-  api.request(AnswerInlineQuery(inlineQuery.id,Seq(new InlineQueryResultCachedSticker("0","sticker-file_id"))))
+
+  val results = Seq[InlineQueryResult](
+    InlineQueryResultArticle("article", "Telegram", InputTextMessageContent("https://en.wikipedia.org/wiki/Telegram_(software)")),
+    InlineQueryResultAudio("audio", "https://ia802508.us.archive.org/5/items/testmp3testfile/mpthreetest.mp3","Voice test"),
+    InlineQueryResultContact("contact", "+41 12345678", "Bill Gates"),
+    InlineQueryResultDocument("document", "A Case against the GO To Statement", "Edsjer W. Dijkstra", "http://www.cs.utexas.edu/users/EWD/ewd02xx/EWD215.PDF", mimeType = "application/pdf"),
+    InlineQueryResultGif("gif", "http://66.media.tumblr.com/tumblr_lyium2H06w1rn95k2o1_400.gif", thumbUrl = "http://66.media.tumblr.com/tumblr_lyium2H06w1rn95k2o1_400.gif"),
+    InlineQueryResultLocation("location", 1.23, 4.56,"Random place"),
+    InlineQueryResultPhoto("photo4", "http://www.dike.lib.ia.us/images/sample-1.jpg", "http://www.dike.lib.ia.us/images/sample-1.jpg"),
+    InlineQueryResultPhoto("photo5", "http://imaging.nikon.com/lineup/lens/zoom/normalzoom/af-s_dx_18-300mmf_35-56g_ed_vr/img/sample/sample4_l.jpg", "http://imaging.nikon.com/lineup/lens/zoom/normalzoom/af-s_dx_18-300mmf_35-56g_ed_vr/img/sample/sample4_l.jpg")
+  )
+
+  api.request(AnswerInlineQuery(inlineQuery.id, results))
 }
 ```
+To enable inline mode, send the /setinline command to @BotFather and provide the placeholder text that the user will see in the input field after typing your bot’s name.
+### Collecting feedback
+To know which of the provided results your users are sending to their chat partners, send @Botfather the /setinlinefeedback command. With this enabled, you will receive updates on the results chosen by your users.
