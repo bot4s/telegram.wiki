@@ -2,7 +2,7 @@ Welcome to the telegrambot4s wiki!
 
 Here will be listed some use cases of the library. 
 
-# Bot object
+### Bot object
 First of all, creating a bot object:
 
 ```scala
@@ -12,12 +12,12 @@ object MyBot extends TelegramBot with Polling with Commands {
 }
 ```
 
-# Handling messages
-Override handleMessage from TelegramBot. You have then a Message object with all the information needed to answer the users.
+### Handling messages
+Override onMessage from TelegramBot. You have then a Message object with all the information needed to answer the users.
 
 ```scala
-override def handleMessage(message: Message) = message.text match {
-  case Some(text) => api.request(SendMessage(message.chat.id, text))
+override def onMessage(message: Message) = message.text match {
+  case Some(text) => request(SendMessage(message.chat.id, text))
   case _ => println("It had not a text")
 }
 ```
@@ -26,7 +26,7 @@ override def handleMessage(message: Message) = message.text match {
 Just override handleInlineQuery from TelegramBot.
 
 ```scala
-override def handleInlineQuery(inlineQuery: InlineQuery) = {
+override def onInlineQuery(inlineQuery: InlineQuery) = {
 
   val results = Seq[InlineQueryResult](
     InlineQueryResultArticle("article", "Telegram", InputTextMessageContent("https://en.wikipedia.org/wiki/Telegram_(software)")),
@@ -39,9 +39,15 @@ override def handleInlineQuery(inlineQuery: InlineQuery) = {
     InlineQueryResultPhoto("photo5", "http://imaging.nikon.com/lineup/lens/zoom/normalzoom/af-s_dx_18-300mmf_35-56g_ed_vr/img/sample/sample4_l.jpg", "http://imaging.nikon.com/lineup/lens/zoom/normalzoom/af-s_dx_18-300mmf_35-56g_ed_vr/img/sample/sample4_l.jpg")
   )
 
-  api.request(AnswerInlineQuery(inlineQuery.id, results))
+  request(AnswerInlineQuery(inlineQuery.id, results))
 }
 ```
 To enable inline mode, send the /setinline command to @BotFather and provide the placeholder text that the user will see in the input field after typing your bot’s name.
 ### Collecting feedback
 To know which of the provided results your users are sending to their chat partners, send @Botfather the /setinlinefeedback command. With this enabled, you will receive updates on the results chosen by your users.
+
+
+### Actor bindings
+For more complex use cases, the library provides a very simple extension mechanism; just mix ActorDispatcher
+to create complex actor-based workflows. Possible applications include stateful commands using FSM actors, and per-chat synchronous handlers.
+
