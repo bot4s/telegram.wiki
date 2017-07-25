@@ -1,7 +1,7 @@
 # Design
 
-The library is designed to express Bots as a composition
-of features. An ideal bot should look something like this:
+The library is designed to express Bots as a composition of features.  
+An ideal bot should look something like this:
 
 ```scala
 class MyAwesomeBot
@@ -31,11 +31,23 @@ class MyAwesomeBot
 ```  
 
 ## Core
-The library core [BotBase]() exposes methods to receive all 
+The library core `BotBase` exposes methods to receive all 
 kind of events from Telegram (messages, inline queries...).
-All receiver methods from core start with receive*.
- e.g. receiveUpdate, receiveMessage ...
- 
+
+```scala
+receiveMessage
+receiveEditedMessage
+receiveChannelPost
+receiveEditedChannelPost
+receiveInlineQuery
+receiveChosenInlineResult
+receiveCallbackQuery
+receiveShippingQuery
+receivePreCheckoutQuery
+```
+
+and a method `receiveUpdate` which basically acts as a dispatcher to the specific method based on the update type.
+
 The cake pattern provides an elegant way to compose 
  different functionalities. e.g. AccessControl trait
 
@@ -47,26 +59,35 @@ trait AccessControl extends BotBase {
       super.receiveMessage(msg)
     else {
       request(SendMessage(msg.source,
-        "You must /login first."))
+        "401 Forbidden!"))
     }
   }
+}
+
+// Usage:
+// Handle messages only from authenticated/white-listed users.
+class MayAwesomeBot extends BotBase 
+  with Polling 
+  with Commands 
+  with AccessControl {
+
+  ...
+
 }
 ```
 
 ## Declarative Interface
-On top of the stackable core [TelegramBot4s] offers a 
-declarative interface.
+On top of the stackable core `TelegramBot4s` offers a declarative interface.
 
 All declarative action methods start with _on*_ for actions.
 e.g onMessage, onUpdate ...
 
 ```scala
+// For each message ...
 onMessage { implicit msg =>
   reply("Hello")
 }
 ```
-
-
 
 ```scala
 when(onCommand('secret), isSenderAuthenticated) {
@@ -87,5 +108,5 @@ whenOrElse(onCommand('secret), isSenderAuthenticated) {
 ```
 
 Declarative interfaces are encapsulated, e.g. 
-Messages, Callbacks, Payments, Updates, InlineQueries ...
-To mix them all just mix [Declarative].
+`Messages`, `Callbacks`, `Payments`, `Updates`, `InlineQueries` ...
+To mix them all just mix `Declarative`.
