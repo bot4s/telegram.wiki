@@ -1,6 +1,6 @@
 # Commands
 
-Commands can be defined in a declarative way by mixing the [[declarative.Commands]] trait.  
+Commands can be defined in a declarative way by mixing the `declarative.Commands` trait.  
 The follow declarations are all equivalent:
 
 ```scala
