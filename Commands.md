@@ -11,7 +11,7 @@ onCommand("hello") { implicit msg => ... }
 onCommand('hello) { implicit msg => ... }
 ```
 
-Note that the message is passed implicitly, this greatly reduce boilerplate on methods like `reply` or `typing`.
+Note that the message is passed implicitly, this greatly reduces boilerplate on methods like `reply` or `typing`.
 
 Several variants can be linked together:
 
@@ -24,8 +24,8 @@ onCommand('beer, 'beers, 'bier) { implicit msg => ... }
 ```
 
 ## Replying
-`reply` is a simple wrapper around "SendMessage".
-Other wrappers can be added in a similar way. e.g. "replyWithPhoto":
+`reply` is a simple wrapper around `SendMessage`.
+Other wrappers can be added in a similar way. e.g. `replyWithPhoto`:
 
 ```scala
 def replyWithPhoto(photo               : InputFile,
