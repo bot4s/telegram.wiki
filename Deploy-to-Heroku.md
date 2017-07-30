@@ -12,14 +12,14 @@ on your project folder.
 
 `git init`      # Optional, if starting from scratch
 
-`heroku login`  # To set your credentials
-`heroku create` # app will be called something like frozen-beach-52718
-`heroku git:remote -a heroku-appname-12345` # Use the app name from the previous command
+`heroku login`  # To set your credentials  
+`heroku create` # app will be called something like frozen-beach-52718  
+`heroku git:remote -a heroku-appname-12345` # Use the app name from the previous command  
 
 ## Configuration
-Run the following commands to provide your bot with a token and the webhook URL.
-heroku config:set BOT_TOKEN=PASTE_YOUR_TOKEN_HERE
-heroku config:set WEBHOOK_URL=$(heroku info -s | grep web_url | cut -d= -f2)
+Run the following commands to provide your bot with a token and the webhook URL.  
+heroku config:set BOT_TOKEN=PASTE_YOUR_TOKEN_HERE  
+heroku config:set WEBHOOK_URL=$(heroku info -s | grep web_url | cut -d= -f2)  
 
 ## Deploy
 `sbt stage deployHeroku`
